@@ -1,0 +1,11 @@
+--- a/gcc/config/m68k/m68k.cc
++++ b/gcc/config/m68k/m68k.cc
+@@ -6617,7 +6617,7 @@
+   case E_SFmode:
+   case E_DFmode:
+   case E_XFmode:
+-    if (TARGET_68881)
++    if (TARGET_68881 && m68k_abi == FASTCALL_ABI)
+       return gen_rtx_REG (mode, FP0_REG);
+     break;
+   default:

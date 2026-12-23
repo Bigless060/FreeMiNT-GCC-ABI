@@ -1,0 +1,30 @@
+--- a/libgcc/libgcc2.c
++++ b/libgcc/libgcc2.c
+@@ -2316,7 +2316,13 @@
+   FSTYPE f = (Wtype) (u >> W_TYPE_SIZE);
+   f *= Wtype_MAXp1_F;
+   f += (UWtype)u;
++#if defined (__MINT__) && defined (__FASTCALL__) && defined (__M68881__) && defined (L_floatdidf)
++  /* FP0 can retain 64 significand bits.  Round once to DFmode.  */
++  volatile DFtype rounded = f;
++  return rounded;
++#else
+   return f;
++#endif
+ #elif (LIBGCC2_HAS_DF_MODE && F_MODE_OK (__LIBGCC_DF_MANT_DIG__))	\
+      || (LIBGCC2_HAS_XF_MODE && F_MODE_OK (__LIBGCC_XF_MANT_DIG__))	\
+      || (LIBGCC2_HAS_TF_MODE && F_MODE_OK (__LIBGCC_TF_MANT_DIG__))
+@@ -2437,7 +2443,13 @@
+   FSTYPE f = (UWtype) (u >> W_TYPE_SIZE);
+   f *= Wtype_MAXp1_F;
+   f += (UWtype)u;
++#if defined (__MINT__) && defined (__FASTCALL__) && defined (__M68881__) && defined (L_floatundidf)
++  /* FP0 can retain 64 significand bits.  Round once to DFmode.  */
++  volatile DFtype rounded = f;
++  return rounded;
++#else
+   return f;
++#endif
+ #elif (LIBGCC2_HAS_DF_MODE && F_MODE_OK (__LIBGCC_DF_MANT_DIG__))	\
+      || (LIBGCC2_HAS_XF_MODE && F_MODE_OK (__LIBGCC_XF_MANT_DIG__))	\
+      || (LIBGCC2_HAS_TF_MODE && F_MODE_OK (__LIBGCC_TF_MANT_DIG__))
